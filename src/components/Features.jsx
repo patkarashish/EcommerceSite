@@ -1,0 +1,33 @@
+import { Truck, Lock, RotateCcw, Clock } from 'lucide-react'
+
+const Features = () => {
+
+    const features = [
+        { icon: Truck, text: "Free Shipping", subText: "On Order Over $100" },
+        { icon: Lock, text: "Secure Payment", subText: "100% Protected Payment" },
+        { icon: RotateCcw, text: "Easy Returns", subText: "30-Day Return Policy" },
+        { icon: Clock, text: "24/7 Support", subText: "Dedictaed Customer Service" }
+    ]
+
+    return (
+        <div className='bg-gray-100 py-8  px-4 sm:px-6 lg:px-8'>
+            <div className="max-w-7xl mx-auto ">
+                <div className=" grid grid-cols-1 gap-y-8 sm:grids-cols-2  lg:grid-cols-4 lg:gap-x-8">
+                    {features.map((feature, index) => {
+                        return <div key={index} className="flex items-center justify-center text-center sm:text-left">
+                            <feature.icon className='shrink-0 h-10 w-10 text-gray-600' aria-hidden="true" />
+                            <div className='ml-4'>
+                                <p className='text-base font-medium text-gray-900'>{feature.text}</p>
+                                <p className='text-sm mt-1 text-gray-900'>{feature.subText}</p>
+                            </div>
+                        </div>
+                    })
+
+                    }
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default Features
